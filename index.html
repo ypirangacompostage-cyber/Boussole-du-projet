@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Boussole du projet — Ypiranga</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <img src="images/Logo CCPYPM-1.jpeg" alt="Logo Ypiranga" class="logoHeader">
+    <div class="headerTexte">
+      <h1>La Boussole du projet</h1>
+      <p class="sousTitre">Outil d'aide à la décision pour les projets de compostage partagé</p>
+    </div>
+    <img src="images/Logo_ADEME.png" alt="Logo ADEME" class="logoHeaderAdeme">
+  </header>
+
+  <!-- ACCUEIL -->
+  <section id="accueil" class="carte">
+    <h2>Vous avez un projet de compostage partagé ?</h2>
+    <p>Faites le point en quelques minutes.</p>
+    <p>En répondant à <strong>11 questions</strong>, vous pourrez situer l'avancement de votre projet, identifier ses points forts, repérer les aspects à consolider et découvrir les prochaines étapes pour le faire progresser.</p>
+    <p>Il n'y a ni bonne ni mauvaise réponse : chaque projet évolue à son propre rythme.</p>
+    <div class="duree">⏱️ Durée estimée : 5 minutes</div>
+    <div class="infoBox">
+      <strong>📋 À noter</strong> — Deux questions sont fondamentales pour tout projet de compostage partagé : l'intérêt des futurs utilisateurs et la présence d'un·e référent·e volontaire. Elles conditionnent le niveau maximal atteignable.
+    </div>
+    <button id="btnCommencer" class="btnPrincipal">Commencer →</button>
+  </section>
+
+  <!-- INFOS -->
+  <section id="infos" class="carte" style="display:none">
+    <h2>Informations sur le projet</h2>
+    <p class="sousTitreSection">Ces informations apparaîtront sur votre rapport personnalisé. Seul le nom du projet est obligatoire.</p>
+    <div class="grille">
+      <div><label>Nom du projet *</label><input type="text" id="nomProjet" placeholder="Ex : Compost Résidence les Flamboyants"></div>
+      <div><label>Commune</label><input type="text" id="commune" placeholder="Ex : Fort-de-France"></div>
+      <div><label>Adresse / lieu du projet</label><input type="text" id="adresseProjet" placeholder="Ex : 12 rue des Bougainvillées"></div>
+      <div><label>Nombre de foyers concernés</label><input type="number" id="foyers" placeholder="Ex : 40" min="1"></div>
+      <div><label>Structure porteuse</label><input type="text" id="structure" placeholder="Ex : Bailleur social, association…"></div>
+      <div><label>Porteur·se du projet</label><input type="text" id="porteur" placeholder="Prénom et nom"></div>
+      <div><label>Téléphone</label><input type="text" id="telephone" placeholder="0696 XX XX XX"></div>
+      <div><label>Adresse mail</label><input type="email" id="mail" placeholder="votre@email.com"></div>
+      <div><label>Date</label><input type="date" id="date"></div>
+      <div><label>Type de projet</label>
+        <select id="typeProjet">
+          <option value="">Sélectionner…</option>
+          <option>Résidence / habitat collectif</option>
+          <option>Quartier</option>
+          <option>Établissement scolaire</option>
+          <option>Entreprise</option>
+          <option>Administration</option>
+          <option>Association</option>
+          <option>Jardin partagé</option>
+          <option>Autre</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="btnRetourAccueil" class="btnSecondaire">← Retour</button>
+      <button id="btnQuestions" class="btnPrincipal">Commencer le questionnaire →</button>
+    </div>
+  </section>
+
+  <!-- QUESTIONNAIRE -->
+  <section id="questionnaire" class="carte" style="display:none">
+    <div class="progression">
+      <div class="progressionTexte">
+        <span id="numeroQuestion">Question 1 / 11</span>
+        <span id="pctProgression">9 %</span>
+      </div>
+      <div class="barreProgression"><div id="progression"></div></div>
+    </div>
+
+    <div class="badgesQuestion">
+      <span class="partieLabel" id="partieLabel"></span>
+      <span id="badgeEliminatoire" class="badgeRouge" style="display:none">⚠️ Question fondamentale</span>
+      <span id="badgePilier" class="badgeOrange" style="display:none">🏢 Pilier structurel</span>
+    </div>
+
+    <h2 id="titreQuestion"></h2>
+
+    <div class="reponses">
+      <label class="choix"><input type="radio" name="reponse" value="2"><span class="choixIcon">✅</span><span>Oui</span></label>
+      <label class="choix"><input type="radio" name="reponse" value="1"><span class="choixIcon">🟡</span><span>En partie</span></label>
+      <label class="choix"><input type="radio" name="reponse" value="0"><span class="choixIcon">🔴</span><span>Non</span></label>
+    </div>
+
+    <div class="actions">
+      <button id="precedent" class="btnSecondaire">← Précédent</button>
+      <button id="suivant" class="btnPrincipal">Suivant →</button>
+    </div>
+  </section>
+
+  <!-- RESULTATS -->
+  <section id="resultats" class="carte" style="display:none">
+
+    <h2>Votre positionnement</h2>
+
+    <!-- BOUSSOLE REDESSINÉE -->
+    <div class="boussoleBloc">
+      <div class="boussoleContainer">
+        <svg class="boussoleSVG" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+          <!-- Secteurs colorés -->
+          <!-- Rouge : -90° à -45° (gauche bas) -->
+          <path d="M120,120 L120,20 A100,100 0 0,0 49,49 Z" fill="#C0392B" opacity="0.9"/>
+          <!-- Orange : -45° à 0° -->
+          <path d="M120,120 L49,49 A100,100 0 0,0 20,120 Z" fill="#E67E22" opacity="0.9"/>
+          <!-- Jaune-vert : 0° à 45° -->
+          <path d="M120,120 L20,120 A100,100 0 0,0 49,191 Z" fill="#8BC34A" opacity="0.9"/>
+          <!-- Vert : 45° à 90° -->
+          <path d="M120,120 L49,191 A100,100 0 0,0 120,220 Z" fill="#2C5F2D" opacity="0.9"/>
+          <!-- Demi-cercle droit caché (haut) -->
+          <path d="M120,120 L120,20 A100,100 0 0,1 220,120 Z" fill="#E0E0E0" opacity="0.35"/>
+          <path d="M120,120 L220,120 A100,100 0 0,1 120,220 Z" fill="#E0E0E0" opacity="0.35"/>
+
+          <!-- Cercle blanc central -->
+          <circle cx="120" cy="120" r="38" fill="white" filter="url(#shadow)"/>
+          <defs>
+            <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+            </filter>
+          </defs>
+
+          <!-- Graduations -->
+          <line x1="120" y1="22" x2="120" y2="34" stroke="white" stroke-width="2" opacity="0.7"/>
+          <line x1="20" y1="120" x2="32" y2="120" stroke="white" stroke-width="2" opacity="0.7"/>
+          <line x1="49" y1="49" x2="57" y2="57" stroke="white" stroke-width="2" opacity="0.7"/>
+          <line x1="49" y1="191" x2="57" y2="183" stroke="white" stroke-width="2" opacity="0.7"/>
+
+          <!-- Labels secteurs -->
+          <text x="72" y="44" fill="white" font-size="8" font-weight="bold" text-anchor="middle" opacity="0.9">À initier</text>
+          <text x="38" y="100" fill="white" font-size="8" font-weight="bold" text-anchor="middle" opacity="0.9">Bases à</text>
+          <text x="38" y="110" fill="white" font-size="8" font-weight="bold" text-anchor="middle" opacity="0.9">consolider</text>
+          <text x="38" y="148" fill="white" font-size="8" font-weight="bold" text-anchor="middle" opacity="0.9">En</text>
+          <text x="38" y="158" fill="white" font-size="8" font-weight="bold" text-anchor="middle" opacity="0.9">construction</text>
+          <text x="72" y="208" fill="white" font-size="8" font-weight="bold" text-anchor="middle" opacity="0.9">Prêt !</text>
+
+          <!-- Aiguille (groupe rotatif autour du centre) -->
+          <g id="aiguilleGroupe" style="transform-origin:120px 120px; transform:rotate(-75deg); transition:transform 1.4s cubic-bezier(.34,1.56,.64,1)">
+            <!-- Corps de l'aiguille -->
+            <polygon points="120,45 115,120 125,120" fill="#C0392B" opacity="0.95"/>
+            <polygon points="120,185 115,120 125,120" fill="#555" opacity="0.6"/>
+            <!-- Centre -->
+            <circle cx="120" cy="120" r="8" fill="#2D2D2D"/>
+            <circle cx="120" cy="120" r="4" fill="white"/>
+          </g>
+        </svg>
+      </div>
+
+      <div id="avertissementEliminatoire" class="avertissement" style="display:none"></div>
+
+      <h3 id="niveauProjet" class="niveauLabel"></h3>
+      <p id="descNiveau" class="descNiveau"></p>
+      <p id="indiceProjet" class="indiceProjet"></p>
+    </div>
+
+    <!-- Détail résultats -->
+    <div class="blocResultat">
+      <h3>⭐ Vos points forts</h3>
+      <div id="pointsForts"></div>
+    </div>
+
+    <div class="blocResultat orange">
+      <h3>🟡 Conseils pour progresser</h3>
+      <div id="conseils"></div>
+    </div>
+
+    <div class="blocResultat rouge">
+      <h3>🔴 Actions prioritaires</h3>
+      <div id="priorites"></div>
+    </div>
+
+    <!-- POURSUIVRE -->
+    <div class="blocResultat poursuivre">
+      <h3>🌿 Poursuivre votre projet</h3>
+      <p>La Boussole vous aide à évaluer la maturité de votre projet, mais elle ne remplace pas l'accompagnement de terrain ni le diagnostic réalisé par un professionnel.</p>
+      <p>Les Maîtres Composteurs·euses de l'association Ypiranga peuvent vous accompagner :</p>
+      <ul class="listeAccompagnement">
+        <li>Analyser votre projet et réaliser le diagnostic du futur site ;</li>
+        <li>Identifier les solutions les plus adaptées à votre contexte ;</li>
+        <li>Mobiliser les futurs utilisateurs et les partenaires ;</li>
+        <li>Former les référents de site ;</li>
+        <li>Préparer et accompagner la mise en place du compostage partagé.</li>
+      </ul>
+      <div class="contact">
+        📩 Vous souhaitez être accompagné·e ?
+        <strong>Contactez l'association Ypiranga.</strong><br>
+        <a href="mailto:ypiranga.compostage@gmail.com">ypiranga.compostage@gmail.com</a>
+        &nbsp;|&nbsp; 📞 <strong>0696 92 22 90</strong>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="telechargerPDF" class="btnSecondaire">📄 Télécharger mon rapport PDF</button>
+      <button id="recommencer" class="btnPrincipal">↺ Recommencer</button>
+    </div>
+
+  </section>
+</div>
+
+<script src="commentaires.js"></script>
+<script src="pdf.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
